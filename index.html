@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>AI 업무 자동화 교육 사전 설문 | 닥터루템</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{--ink:#14161a;--sub:#5b6270;--line:#e4e7ec;--bg:#f6f7f9;--acc:#2f5bea;--acc2:#e8eefe}
+*{box-sizing:border-box}
+html,body{overflow-x:hidden}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Pretendard,'Apple SD Gothic Neo',sans-serif;word-break:keep-all;overflow-wrap:break-word;line-height:1.6}
+header{background:#14161a;color:#fff;padding:40px 20px 34px}
+header .in,main{max-width:720px;margin:0 auto}
+header small{opacity:.7;letter-spacing:.08em;font-size:12px}
+header h1{font-size:26px;margin:8px 0 10px;line-height:1.35}
+header p{margin:0;opacity:.85;font-size:15px}
+.meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.meta span{background:rgba(255,255,255,.12);border-radius:20px;padding:4px 12px;font-size:13px}
+main{padding:18px 16px 80px}
+.progress{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0}
+.bar{height:6px;background:var(--line);border-radius:6px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--acc);transition:width .3s}
+.ptxt{font-size:12px;color:var(--sub);margin-top:4px;text-align:right}
+section{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px 20px;margin:14px 0}
+section h2{font-size:18px;margin:0 0 4px}
+section .desc{color:var(--sub);font-size:14px;margin:0 0 14px}
+.q{padding:14px 0;border-top:1px dashed var(--line)}
+.q:first-of-type{border-top:0}
+.q>label,.q>.lab{display:block;font-weight:600;font-size:15px;margin-bottom:8px}
+.req{color:#e5484d;margin-left:2px}
+.hint{color:var(--sub);font-size:13px;font-weight:400;display:block;margin-top:2px}
+input[type=text],input[type=number],textarea,select{width:100%;border:1px solid var(--line);border-radius:10px;padding:11px 12px;font:inherit;font-size:15px;background:#fff}
+textarea{min-height:84px;resize:vertical}
+input:focus,textarea:focus,select:focus{outline:2px solid var(--acc2);border-color:var(--acc)}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts label{display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:22px;padding:8px 14px;font-size:14px;cursor:pointer;background:#fff;user-select:none}
+.opts input{accent-color:var(--acc)}
+.opts label:has(input:checked){border-color:var(--acc);background:var(--acc2);color:#1d3fb3;font-weight:600}
+.scale{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.scale label{min-width:0;padding:10px 2px}
+.scale label{flex-direction:column;justify-content:center;text-align:center;border-radius:10px;padding:10px 4px;font-size:13px}
+.scale label b{font-size:17px}
+.ox .opts label{min-width:84px;justify-content:center}
+table.rep{width:100%;border-collapse:collapse;font-size:14px;table-layout:fixed}
+table.rep input,table.rep select{width:100%;min-width:0}
+table.rep th{font-size:12px;color:var(--sub);font-weight:500;text-align:left;padding:4px}
+table.rep td{padding:4px}
+table.rep input,table.rep select{padding:9px 10px;font-size:14px}
+.note{background:#fff8e6;border:1px solid #f5e2a8;border-radius:10px;padding:12px 14px;font-size:13px;color:#6b5512}
+button{font:inherit}
+.submit{width:100%;background:var(--acc);color:#fff;border:0;border-radius:12px;padding:16px;font-size:17px;font-weight:700;cursor:pointer;margin-top:10px}
+.done{display:none;text-align:center;padding:50px 20px}
+.done h2{font-size:22px}
+footer{color:var(--sub);font-size:12px;text-align:center;padding:10px 0 30px}
+@media(max-width:520px){header h1{font-size:22px}.scale label{font-size:11px}
+ table.rep,table.rep tbody,table.rep tr,table.rep td{display:block;width:100%}
+ table.rep tr:first-child{display:none}
+ table.rep tr{border:1px solid var(--line);border-radius:10px;padding:8px;margin-bottom:10px;display:grid;grid-template-columns:1fr 1fr;gap:6px}
+ table.rep td:first-child{grid-column:1/-1}
+ table.rep td:last-child{grid-column:1/-1}}
+</style>
+</head>
+<body>
+<header><div class="in">
+  <small>DR.ROOTEM · AI WORK AUTOMATION</small>
+  <h1>AI 업무 자동화 교육<br>사전 설문</h1>
+  <p>교육을 여러분의 실제 업무에 맞추기 위한 설문입니다.<br>정답은 없으니 편하게 답해 주세요.</p>
+  <div class="meta"><span>⏱ 약 7분</span><span>대상: 경영지원 · 마케팅</span><span>교육 일정: 추후 안내</span></div>
+</div></header>
+
+<main>
+<div class="progress"><div class="bar"><i id="bar"></i></div><div class="ptxt" id="ptxt">0% 작성</div></div>
+
+<form id="f" novalidate>
+
+<section>
+  <h2>1. 기본 정보</h2>
+  <p class="desc">이름은 선택 사항입니다. 응답은 교육 설계에만 사용합니다.</p>
+  <div class="q"><label>이름 <span class="hint">선택</span></label><input type="text" name="name"></div>
+  <div class="q"><div class="lab">소속 부서<span class="req">*</span></div>
+    <div class="opts" data-req="dept">
+      <label><input type="radio" name="dept" value="경영지원">경영지원</label>
+      <label><input type="radio" name="dept" value="마케팅">마케팅</label>
+      <label><input type="radio" name="dept" value="기타">기타</label>
+    </div>
+    <input type="text" name="dept_etc" placeholder="기타 부서명" style="margin-top:8px">
+  </div>
+  <div class="q"><div class="lab">현재 맡은 업무 분야<span class="req">*</span> <span class="hint">해당하는 것을 모두 골라 주세요</span></div>
+    <div class="opts" data-req="role">
+      <label><input type="checkbox" name="role" value="회계·재무">회계·재무</label>
+      <label><input type="checkbox" name="role" value="인사·총무">인사·총무</label>
+      <label><input type="checkbox" name="role" value="구매·재고·물류">구매·재고·물류</label>
+      <label><input type="checkbox" name="role" value="CS·주문관리">CS·주문관리</label>
+      <label><input type="checkbox" name="role" value="퍼포먼스 광고">퍼포먼스 광고</label>
+      <label><input type="checkbox" name="role" value="콘텐츠·SNS">콘텐츠·SNS</label>
+      <label><input type="checkbox" name="role" value="브랜드·기획">브랜드·기획</label>
+      <label><input type="checkbox" name="role" value="온라인몰·MD">온라인몰·MD</label>
+      <label><input type="checkbox" name="role" value="홈쇼핑">홈쇼핑</label>
+      <label><input type="checkbox" name="role" value="기타">기타</label>
+    </div>
+  </div>
+  <div class="q"><div class="lab">경력<span class="req">*</span></div>
+    <div class="opts" data-req="career">
+      <label><input type="radio" name="career" value="3년 미만">3년 미만</label>
+      <label><input type="radio" name="career" value="3~7년">3~7년</label>
+      <label><input type="radio" name="career" value="7~12년">7~12년</label>
+      <label><input type="radio" name="career" value="12년 이상">12년 이상</label>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>2. AI 사용 경험</h2>
+  <p class="desc">지금 어느 정도 쓰고 계신지 알려 주세요.</p>
+  <div class="q"><div class="lab">써 본 AI 도구<span class="req">*</span> <span class="hint">모두 골라 주세요</span></div>
+    <div class="opts" data-req="tools_ai">
+      <label><input type="checkbox" name="tools_ai" value="ChatGPT">ChatGPT</label>
+      <label><input type="checkbox" name="tools_ai" value="Gemini">Gemini</label>
+      <label><input type="checkbox" name="tools_ai" value="Claude">Claude</label>
+      <label><input type="checkbox" name="tools_ai" value="Copilot">MS Copilot</label>
+      <label><input type="checkbox" name="tools_ai" value="뤼튼">뤼튼</label>
+      <label><input type="checkbox" name="tools_ai" value="Perplexity">Perplexity</label>
+      <label><input type="checkbox" name="tools_ai" value="네이버 클로바X/큐">클로바X·네이버 AI</label>
+      <label><input type="checkbox" name="tools_ai" value="이미지·영상 AI">이미지·영상 생성 AI</label>
+      <label><input type="checkbox" name="tools_ai" value="없음">써 본 적 없음</label>
+    </div>
+  </div>
+  <div class="q"><div class="lab">업무에 AI를 얼마나 자주 쓰시나요?<span class="req">*</span></div>
+    <div class="opts" data-req="freq">
+      <label><input type="radio" name="freq" value="매일">거의 매일</label>
+      <label><input type="radio" name="freq" value="주 2~3회">주 2~3회</label>
+      <label><input type="radio" name="freq" value="가끔">가끔</label>
+      <label><input type="radio" name="freq" value="안 씀">업무에는 안 씀</label>
+    </div>
+  </div>
+  <div class="q"><div class="lab">유료 요금제를 쓰고 계신가요?</div>
+    <div class="opts">
+      <label><input type="radio" name="paid" value="개인 결제">개인 결제로 사용</label>
+      <label><input type="radio" name="paid" value="회사 지원">회사 지원으로 사용</label>
+      <label><input type="radio" name="paid" value="무료만">무료만 사용</label>
+    </div>
+  </div>
+  <div class="q"><label>지금 업무에 AI를 어떻게 쓰고 계신가요? <span class="hint">예: 광고 문구 초안, 엑셀 수식 질문, 메일 번역</span></label><textarea name="use_case"></textarea></div>
+</section>
+
+<section>
+  <h2>3. AI 기본 이해도</h2>
+  <p class="desc">실력 평가가 아니라 교육 난이도를 맞추기 위한 질문입니다.</p>
+  <div class="q"><div class="lab">AI에 대해 스스로 생각하는 이해 수준<span class="req">*</span></div>
+    <div class="opts scale" data-req="self">
+      <label><input type="radio" name="self" value="1"><b>1</b>거의 모름</label>
+      <label><input type="radio" name="self" value="2"><b>2</b>들어 봄</label>
+      <label><input type="radio" name="self" value="3"><b>3</b>질문 정도</label>
+      <label><input type="radio" name="self" value="4"><b>4</b>업무에 활용</label>
+      <label><input type="radio" name="self" value="5"><b>5</b>자동화까지</label>
+    </div>
+  </div>
+  <p class="desc" style="margin-top:8px">아래 문장이 맞으면 O, 틀리면 X를 골라 주세요. 모르면 '잘 모름'도 괜찮아요.</p>
+  <div class="q ox"><div class="lab">① ChatGPT 같은 AI는 항상 최신 인터넷 정보를 찾아서 답한다.<span class="req">*</span></div>
+    <div class="opts" data-req="ox1"><label><input type="radio" name="ox1" value="O">O</label><label><input type="radio" name="ox1" value="X">X</label><label><input type="radio" name="ox1" value="?">잘 모름</label></div></div>
+  <div class="q ox"><div class="lab">② AI는 그럴듯하지만 사실이 아닌 내용을 답할 수 있다.<span class="req">*</span></div>
+    <div class="opts" data-req="ox2"><label><input type="radio" name="ox2" value="O">O</label><label><input type="radio" name="ox2" value="X">X</label><label><input type="radio" name="ox2" value="?">잘 모름</label></div></div>
+  <div class="q ox"><div class="lab">③ 같은 질문이라도 질문을 구체적으로 쓰면(역할·조건·예시) 답의 품질이 달라진다.<span class="req">*</span></div>
+    <div class="opts" data-req="ox3"><label><input type="radio" name="ox3" value="O">O</label><label><input type="radio" name="ox3" value="X">X</label><label><input type="radio" name="ox3" value="?">잘 모름</label></div></div>
+  <div class="q ox"><div class="lab">④ 개인 계정 AI에 고객 정보나 매출 자료를 그대로 넣어도 보안상 문제가 없다.<span class="req">*</span></div>
+    <div class="opts" data-req="ox4"><label><input type="radio" name="ox4" value="O">O</label><label><input type="radio" name="ox4" value="X">X</label><label><input type="radio" name="ox4" value="?">잘 모름</label></div></div>
+  <div class="q ox"><div class="lab">⑤ AI는 엑셀 파일이나 PDF를 올리면 내용을 읽고 정리할 수 있다.<span class="req">*</span></div>
+    <div class="opts" data-req="ox5"><label><input type="radio" name="ox5" value="O">O</label><label><input type="radio" name="ox5" value="X">X</label><label><input type="radio" name="ox5" value="?">잘 모름</label></div></div>
+  <div class="q"><div class="lab">아래 용어 중 들어 본 것을 골라 주세요</div>
+    <div class="opts">
+      <label><input type="checkbox" name="terms" value="LLM">LLM(대규모 언어모델)</label>
+      <label><input type="checkbox" name="terms" value="프롬프트">프롬프트</label>
+      <label><input type="checkbox" name="terms" value="할루시네이션">할루시네이션(환각)</label>
+      <label><input type="checkbox" name="terms" value="AI 에이전트">AI 에이전트</label>
+      <label><input type="checkbox" name="terms" value="GPTs/Gem">GPTs · Gem</label>
+      <label><input type="checkbox" name="terms" value="API">API</label>
+      <label><input type="checkbox" name="terms" value="RPA">RPA·업무 자동화</label>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>4. 지금 하고 계신 반복 업무</h2>
+  <p class="desc">시간을 가장 많이 잡아먹는 반복 업무를 최대 3개까지 적어 주세요.</p>
+  <div class="q"><div class="lab">전체 업무 시간 중 반복 업무 비중<span class="req">*</span></div>
+    <div class="opts" data-req="rep_ratio">
+      <label><input type="radio" name="rep_ratio" value="20% 미만">20% 미만</label>
+      <label><input type="radio" name="rep_ratio" value="20~40%">20~40%</label>
+      <label><input type="radio" name="rep_ratio" value="40~60%">40~60%</label>
+      <label><input type="radio" name="rep_ratio" value="60% 이상">60% 이상</label>
+    </div>
+  </div>
+  <div class="q">
+    <table class="rep">
+      <tr><th style="width:38%">업무 내용</th><th>주기</th><th>1회 소요</th><th>사용 툴</th></tr>
+      <tr><td><input type="text" name="r1_task" placeholder="예: 매출 일보 취합"></td><td><select name="r1_cycle"><option value="">주기</option><option>매일</option><option>매주</option><option>매월</option><option>수시</option></select></td><td><select name="r1_time"><option value="">1회 소요</option><option>30분 미만</option><option>30분~1시간</option><option>1~3시간</option><option>3시간 이상</option></select></td><td><input type="text" name="r1_tool" placeholder="엑셀"></td></tr>
+      <tr><td><input type="text" name="r2_task" placeholder="반복 업무 2"></td><td><select name="r2_cycle"><option value="">주기</option><option>매일</option><option>매주</option><option>매월</option><option>수시</option></select></td><td><select name="r2_time"><option value="">1회 소요</option><option>30분 미만</option><option>30분~1시간</option><option>1~3시간</option><option>3시간 이상</option></select></td><td><input type="text" name="r2_tool" placeholder="사용 툴"></td></tr>
+      <tr><td><input type="text" name="r3_task" placeholder="반복 업무 3"></td><td><select name="r3_cycle"><option value="">주기</option><option>매일</option><option>매주</option><option>매월</option><option>수시</option></select></td><td><select name="r3_time"><option value="">1회 소요</option><option>30분 미만</option><option>30분~1시간</option><option>1~3시간</option><option>3시간 이상</option></select></td><td><input type="text" name="r3_tool" placeholder="사용 툴"></td></tr>
+    </table>
+  </div>
+  <div class="q"><div class="lab">업무에 주로 쓰는 프로그램 <span class="hint">모두 골라 주세요</span></div>
+    <div class="opts">
+      <label><input type="checkbox" name="tools_work" value="엑셀">엑셀</label>
+      <label><input type="checkbox" name="tools_work" value="구글 시트">구글 시트</label>
+      <label><input type="checkbox" name="tools_work" value="ERP">ERP(더존·이카운트 등)</label>
+      <label><input type="checkbox" name="tools_work" value="그룹웨어">그룹웨어·전자결재</label>
+      <label><input type="checkbox" name="tools_work" value="메일">메일</label>
+      <label><input type="checkbox" name="tools_work" value="카카오톡">카카오톡</label>
+      <label><input type="checkbox" name="tools_work" value="노션">노션</label>
+      <label><input type="checkbox" name="tools_work" value="PPT">PPT</label>
+      <label><input type="checkbox" name="tools_work" value="메타 광고관리자">메타 광고관리자</label>
+      <label><input type="checkbox" name="tools_work" value="네이버 광고">네이버 광고</label>
+      <label><input type="checkbox" name="tools_work" value="스마트스토어·쿠팡">스마트스토어·쿠팡 셀러센터</label>
+      <label><input type="checkbox" name="tools_work" value="카페24">카페24·자사몰 관리자</label>
+      <label><input type="checkbox" name="tools_work" value="디자인툴">캔바·포토샵</label>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>5. 자동화하고 싶은 업무</h2>
+  <p class="desc">교육에서 실제로 같이 만들어 볼 업무를 고르는 데 쓰입니다.</p>
+  <div class="q"><div class="lab">AI로 줄이고 싶은 업무 유형<span class="req">*</span> <span class="hint">최대 3개</span></div>
+    <div class="opts" data-req="auto_type" data-max="3">
+      <label><input type="checkbox" name="auto_type" value="데이터 취합·보고서">데이터 취합·보고서</label>
+      <label><input type="checkbox" name="auto_type" value="광고 성과 리포트">광고 성과 리포트</label>
+      <label><input type="checkbox" name="auto_type" value="경쟁사·시장 모니터링">경쟁사·시장 모니터링</label>
+      <label><input type="checkbox" name="auto_type" value="문서·기획서 작성">문서·기획서 작성</label>
+      <label><input type="checkbox" name="auto_type" value="광고 문구·콘텐츠 제작">광고 문구·콘텐츠 제작</label>
+      <label><input type="checkbox" name="auto_type" value="메일·CS 응대">메일·CS 응대</label>
+      <label><input type="checkbox" name="auto_type" value="회의록 정리">회의록 정리</label>
+      <label><input type="checkbox" name="auto_type" value="정산·세금계산서">정산·세금계산서</label>
+      <label><input type="checkbox" name="auto_type" value="주문·재고 관리">주문·재고 관리</label>
+      <label><input type="checkbox" name="auto_type" value="표시광고 문구 점검">표시·광고 문구 점검</label>
+    </div>
+  </div>
+  <div class="q"><label>가장 먼저 자동화하고 싶은 업무 하나를 구체적으로 적어 주세요<span class="req">*</span> <span class="hint">예: 매일 아침 네이버·쿠팡 매출을 모아 엑셀 일보로 만드는 일 (40분)</span></label><textarea name="auto_top" data-reqtxt="1"></textarea></div>
+  <div class="q"><div class="lab">그 업무가 자동화되면 일주일에 아낄 수 있는 시간</div>
+    <div class="opts">
+      <label><input type="radio" name="save" value="1시간 미만">1시간 미만</label>
+      <label><input type="radio" name="save" value="1~3시간">1~3시간</label>
+      <label><input type="radio" name="save" value="3~5시간">3~5시간</label>
+      <label><input type="radio" name="save" value="5시간 이상">5시간 이상</label>
+    </div>
+  </div>
+  <div class="q"><div class="lab">AI 도입이 걱정되는 점 <span class="hint">모두 골라 주세요</span></div>
+    <div class="opts">
+      <label><input type="checkbox" name="worry" value="정확도">결과가 틀릴까 봐</label>
+      <label><input type="checkbox" name="worry" value="보안">정보 유출·보안</label>
+      <label><input type="checkbox" name="worry" value="배우기 어려움">배우기 어려울 것 같아서</label>
+      <label><input type="checkbox" name="worry" value="시간 부족">배울 시간이 없어서</label>
+      <label><input type="checkbox" name="worry" value="비용">유료 비용</label>
+      <label><input type="checkbox" name="worry" value="없음">특별히 없음</label>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>6. 교육 희망 사항</h2>
+  <div class="q"><div class="lab">원하는 교육 방식<span class="req">*</span></div>
+    <div class="opts" data-req="style">
+      <label><input type="radio" name="style" value="실습 위주">실습 위주(같이 만들어 보기)</label>
+      <label><input type="radio" name="style" value="이론+실습">이론 + 실습 반반</label>
+      <label><input type="radio" name="style" value="사례 중심">사례 소개 중심</label>
+    </div>
+  </div>
+  <div class="q"><div class="lab">교육 때 노트북을 가져올 수 있나요?</div>
+    <div class="opts">
+      <label><input type="radio" name="laptop" value="가능">가능</label>
+      <label><input type="radio" name="laptop" value="어려움">어려움</label>
+    </div>
+  </div>
+  <div class="q"><div class="lab">참석하기 편한 시간대 <span class="hint">모두 골라 주세요</span></div>
+    <div class="opts">
+      <label><input type="checkbox" name="slot" value="평일 오전">평일 오전</label>
+      <label><input type="checkbox" name="slot" value="평일 오후">평일 오후</label>
+      <label><input type="checkbox" name="slot" value="평일 늦은 오후">평일 늦은 오후</label>
+    </div>
+  </div>
+  <div class="q"><label>교육에서 꼭 다뤄 줬으면 하는 내용</label><textarea name="wish"></textarea></div>
+</section>
+
+<div class="note">응답은 교육 내용 설계에만 쓰이며, 개인별 응답은 강사(마인드리퍼블릭)와 교육 담당자만 확인합니다. 업무 자료나 고객 정보는 적지 말아 주세요.</div>
+<button type="submit" class="submit">제출하기</button>
+</form>
+
+<div class="done" id="done"><h2>응답해 주셔서 감사합니다 🙌</h2><p>여러분의 실제 업무에 맞춘 교육으로 준비하겠습니다.</p></div>
+<footer>닥터루템 × 마인드리퍼블릭 · AI 업무 자동화 교육</footer>
+</main>
+
+<script>
+// 응답 저장 주소 (배포 시 설정). 비어 있으면 미리보기 모드.
+const ENDPOINT = "";
+const f = document.getElementById('f');
+const reqs = [...f.querySelectorAll('[data-req]')].map(e => e.dataset.req);
+const reqTxt = [...f.querySelectorAll('[data-reqtxt]')];
+function filled(n){ return f.querySelectorAll(`[name="${n}"]:checked`).length > 0 }
+function progress(){
+  const tot = reqs.length + reqTxt.length;
+  const ok = reqs.filter(filled).length + reqTxt.filter(t => t.value.trim()).length;
+  const p = Math.round(ok / tot * 100);
+  document.getElementById('bar').style.width = p + '%';
+  document.getElementById('ptxt').textContent = p + '% 작성';
+}
+f.addEventListener('input', progress); f.addEventListener('change', e => {
+  const g = e.target.closest('[data-max]');
+  if (g && e.target.checked) { const c = g.querySelectorAll('input:checked'); if (c.length > +g.dataset.max) { e.target.checked = false; alert(`최대 ${g.dataset.max}개까지 고를 수 있어요.`); } }
+  progress();
+});
+f.addEventListener('submit', async e => {
+  e.preventDefault();
+  const miss = reqs.filter(n => !filled(n)).length + reqTxt.filter(t => !t.value.trim()).length;
+  if (miss) { alert(`필수 문항 ${miss}개가 비어 있어요. (* 표시)`); return; }
+  const data = {}; new FormData(f).forEach((v, k) => { data[k] = data[k] ? data[k] + ', ' + v : v; });
+  data.submitted_at = new Date().toISOString();
+  if (ENDPOINT) {
+    try { await fetch(ENDPOINT, { method: 'POST', mode: 'no-cors', body: JSON.stringify(data) }); }
+    catch (err) { alert('제출 중 오류가 났어요. 잠시 후 다시 시도해 주세요.'); return; }
+  } else { console.log('미리보기 모드 — 저장 안 됨', data); }
+  f.style.display = 'none'; document.querySelector('.progress').style.display = 'none';
+  document.getElementById('done').style.display = 'block'; window.scrollTo(0, 0);
+});
+progress();
+</script>
+</body>
+</html>
