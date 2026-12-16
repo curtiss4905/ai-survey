@@ -291,8 +291,8 @@ footer{color:var(--sub);font-size:12px;text-align:center;padding:10px 0 30px}
 </main>
 
 <script>
-// 응답 저장 주소 (배포 시 설정). 비어 있으면 미리보기 모드.
-const ENDPOINT = "";
+// 응답 저장 서버 주소는 endpoint.json에서 읽음(서버 주소가 바뀌어도 설문 링크는 그대로)
+async function endpoint(){ const r = await fetch('endpoint.json?_=' + Date.now(), {cache:'no-store'}); return (await r.json()).url; }
 const f = document.getElementById('f');
 const reqs = [...f.querySelectorAll('[data-req]')].map(e => e.dataset.req);
 const reqTxt = [...f.querySelectorAll('[data-reqtxt]')];
@@ -314,11 +314,15 @@ f.addEventListener('submit', async e => {
   const miss = reqs.filter(n => !filled(n)).length + reqTxt.filter(t => !t.value.trim()).length;
   if (miss) { alert(`필수 문항 ${miss}개가 비어 있어요. (* 표시)`); return; }
   const data = {}; new FormData(f).forEach((v, k) => { data[k] = data[k] ? data[k] + ', ' + v : v; });
-  data.submitted_at = new Date().toISOString();
-  if (ENDPOINT) {
-    try { await fetch(ENDPOINT, { method: 'POST', mode: 'no-cors', body: JSON.stringify(data) }); }
-    catch (err) { alert('제출 중 오류가 났어요. 잠시 후 다시 시도해 주세요.'); return; }
-  } else { console.log('미리보기 모드 — 저장 안 됨', data); }
+  const btn = f.querySelector('.submit'); btn.disabled = true; btn.textContent = '제출 중...';
+  try {
+    const url = await endpoint();
+    const r = await fetch(url.replace(/\/$/, '') + '/api/submit', { method: 'POST', headers: { 'content-type': 'text/plain' }, body: JSON.stringify(data) });
+    if (!r.ok) throw new Error(r.status);
+  } catch (err) {
+    btn.disabled = false; btn.textContent = '제출하기';
+    alert('제출 중 오류가 났어요. 잠시 후 다시 시도해 주세요.'); return;
+  }
   f.style.display = 'none'; document.querySelector('.progress').style.display = 'none';
   document.getElementById('done').style.display = 'block'; window.scrollTo(0, 0);
 });
