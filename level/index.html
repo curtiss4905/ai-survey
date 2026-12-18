@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>AI 개인비서 실전반 · 사전 질문지</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{--ink:#14161a;--sub:#5b6270;--line:#e4e7ec;--bg:#f6f7f9;--acc:#1d2b53;--acc2:#e6ebf7;--hl:#ffd23f}
+*{box-sizing:border-box}
+html,body{overflow-x:hidden}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Pretendard,'Apple SD Gothic Neo',sans-serif;word-break:keep-all;overflow-wrap:break-word;line-height:1.6}
+header{background:#1d2b53;color:#fff;padding:40px 20px 34px}
+header .in,main{max-width:720px;margin:0 auto}
+header small{color:var(--hl);letter-spacing:.08em;font-size:12px;font-weight:700}
+header h1{font-size:26px;margin:8px 0 10px;line-height:1.35}
+header p{margin:0;opacity:.88;font-size:15px}
+.meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.meta span{background:rgba(255,255,255,.12);border-radius:20px;padding:4px 12px;font-size:13px}
+main{padding:18px 16px 80px}
+.progress{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0}
+.bar{height:6px;background:var(--line);border-radius:6px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--acc);transition:width .3s}
+.ptxt{font-size:12px;color:var(--sub);margin-top:4px;text-align:right}
+section{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px 20px;margin:14px 0}
+section h2{font-size:18px;margin:0 0 4px}
+section .desc{color:var(--sub);font-size:14px;margin:0 0 14px}
+.q{padding:14px 0;border-top:1px dashed var(--line)}
+.q:first-of-type{border-top:0}
+.q>label,.q>.lab{display:block;font-weight:600;font-size:15px;margin-bottom:8px}
+.qn{display:inline-block;min-width:26px;color:var(--acc);font-weight:800}
+.req{color:#e5484d;margin-left:2px}
+.hint{color:var(--sub);font-size:13px;font-weight:400;display:block;margin-top:2px}
+.sublab{font-size:13px;color:var(--sub);margin:10px 0 6px;font-weight:600}
+input[type=text],textarea,select{width:100%;border:1px solid var(--line);border-radius:10px;padding:11px 12px;font:inherit;font-size:15px;background:#fff}
+textarea{min-height:90px;resize:vertical}
+input:focus,textarea:focus,select:focus{outline:2px solid var(--acc2);border-color:var(--acc)}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts label{display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:22px;padding:8px 14px;font-size:14px;cursor:pointer;background:#fff;user-select:none}
+.opts input{accent-color:var(--acc)}
+.opts label:has(input:checked){border-color:var(--acc);background:var(--acc2);color:var(--acc);font-weight:600}
+.opts.col{flex-direction:column}
+.opts.col label{border-radius:10px;align-items:flex-start}
+.opts.col label input{margin-top:5px}
+.ox .opts label{min-width:84px;justify-content:center}
+.note{background:#fff8e6;border:1px solid #f5e2a8;border-radius:10px;padding:12px 14px;font-size:13px;color:#6b5512}
+button{font:inherit}
+.submit{width:100%;background:var(--acc);color:#fff;border:0;border-radius:12px;padding:16px;font-size:17px;font-weight:700;cursor:pointer;margin-top:10px}
+.done{display:none;text-align:center;padding:50px 20px}
+.done h2{font-size:22px}
+footer{color:var(--sub);font-size:12px;text-align:center;padding:10px 0 30px}
+@media(max-width:520px){header h1{font-size:22px}}
+</style>
+</head>
+<body>
+<header><div class="in">
+  <small>AI PERSONAL ASSISTANT · PRE-CHECK</small>
+  <h1>AI 개인비서 실전반<br>사전 질문지</h1>
+  <p>강의를 지금 실력과 실제 업무에 딱 맞추기 위한 질문입니다.<br>시험이 아니니 아는 만큼만 솔직하게 답해 주세요. '잘 모름'도 좋은 답입니다.</p>
+  <div class="meta"><span>⏱ 약 7분</span><span>18문항</span><span>강의: 헤르메스 에이전트 × 릴스·숏츠 자동화</span></div>
+</div></header>
+
+<main>
+<div class="progress"><div class="bar"><i id="bar"></i></div><div class="ptxt" id="ptxt">0% 작성</div></div>
+
+<form id="f" novalidate>
+
+<section>
+  <h2>1. AI 사용 현황</h2>
+  <p class="desc">지금 쓰고 계신 도구부터 알려 주세요.</p>
+  <div class="q"><label><span class="qn">1</span>이름<span class="req">*</span></label><input type="text" name="name" data-reqtxt="1" autocomplete="name"></div>
+
+  <div class="q"><div class="lab"><span class="qn">2</span>한 번 이상 직접 써 본 AI 도구<span class="req">*</span> <span class="hint">모두 골라 주세요</span></div>
+    <div class="opts" data-req="tools_ai">
+      <label><input type="checkbox" name="tools_ai" value="ChatGPT">ChatGPT</label>
+      <label><input type="checkbox" name="tools_ai" value="Claude(웹·앱)">Claude 웹·앱</label>
+      <label><input type="checkbox" name="tools_ai" value="Claude Code">Claude Code</label>
+      <label><input type="checkbox" name="tools_ai" value="Codex">Codex</label>
+      <label><input type="checkbox" name="tools_ai" value="Cursor">Cursor</label>
+      <label><input type="checkbox" name="tools_ai" value="Gemini">Gemini</label>
+      <label><input type="checkbox" name="tools_ai" value="Perplexity">Perplexity</label>
+      <label><input type="checkbox" name="tools_ai" value="힉스필드">힉스필드</label>
+      <label><input type="checkbox" name="tools_ai" value="기타 이미지·영상 AI">기타 이미지·영상 AI (미드저니·클링·런웨이 등)</label>
+      <label><input type="checkbox" name="tools_ai" value="자동화 툴(n8n·Make·Zapier)">n8n · Make · Zapier</label>
+      <label><input type="checkbox" name="tools_ai" value="에이전트(헤르메스·OpenClaw)">헤르메스 · OpenClaw</label>
+      <label><input type="checkbox" name="tools_ai" value="AI 브라우저(어사이드·Comet 등)">AI 브라우저 (어사이드·Comet 등)</label>
+    </div>
+  </div>
+
+  <div class="q"><div class="lab"><span class="qn">3</span>지금 유료로 쓰고 있는 것<span class="req">*</span> <span class="hint">모두 골라 주세요 · 강의 때 바로 연결할 계정을 미리 확인하려는 질문이에요</span></div>
+    <div class="opts" data-req="paid">
+      <label><input type="checkbox" name="paid" value="Claude Pro">Claude Pro</label>
+      <label><input type="checkbox" name="paid" value="Claude Max">Claude Max · Ultra</label>
+      <label><input type="checkbox" name="paid" value="ChatGPT Plus·Pro">ChatGPT Plus · Pro</label>
+      <label><input type="checkbox" name="paid" value="Gemini 유료">Gemini 유료</label>
+      <label><input type="checkbox" name="paid" value="힉스필드">힉스필드</label>
+      <label><input type="checkbox" name="paid" value="Cursor">Cursor</label>
+      <label><input type="checkbox" name="paid" value="API 종량제">API 키 종량제 (Anthropic·OpenAI)</label>
+      <label><input type="checkbox" name="paid" value="잘 모름">잘 모름</label>
+    </div>
+  </div>
+
+  <div class="q"><div class="lab"><span class="qn">4</span>Claude Code를 어디까지 써 보셨나요?<span class="req">*</span> <span class="hint">가장 가까운 하나</span></div>
+    <div class="opts col" data-req="cc_level">
+      <label><input type="radio" name="cc_level" value="0">써 본 적 없음 / 설치만 해 봄</label>
+      <label><input type="radio" name="cc_level" value="1">대화하면서 글·파일을 만들어 본 정도</label>
+      <label><input type="radio" name="cc_level" value="2">시켜서 만든 프로그램을 실제로 돌려 봄 (예: 리뷰 분석, 웹페이지)</label>
+      <label><input type="radio" name="cc_level" value="3">CLAUDE.md · 스킬 · MCP · 훅 같은 설정을 직접 해 봄</label>
+      <label><input type="radio" name="cc_level" value="4">매일 업무에 쓰고, 만든 걸 배포하거나 자동으로 돌리고 있음</label>
+    </div>
+  </div>
+
+  <div class="q"><label><span class="qn">5</span>지금까지 AI로 만든 것 중 가장 자신 있는 결과물 하나와, 어떻게 만들었는지 적어 주세요<span class="req">*</span>
+    <span class="hint">예: "Claude Code로 네이버 리뷰 300개를 모아 별점별로 엑셀 정리하는 프로그램 — 리뷰 페이지 주소를 주고 코드를 짜 달라고 한 뒤 오류 나면 붙여넣어 고침"</span></label>
+    <textarea name="best_work" data-reqtxt="1"></textarea></div>
+</section>
+
+<section>
+  <h2>2. 실제로 해 본 것</h2>
+  <p class="desc">'들어 봄'이 아니라 '직접 해 봄'만 골라 주세요. 강의 난이도를 맞추는 핵심 질문입니다.</p>
+  <div class="q"><div class="lab"><span class="qn">6</span>직접 해 본 적 있는 것<span class="req">*</span> <span class="hint">모두 · 하나도 없으면 '없음'</span></div>
+    <div class="opts" data-req="done">
+      <label><input type="checkbox" name="done" value="터미널 명령 실행">PowerShell·터미널에 명령어 입력</label>
+      <label><input type="checkbox" name="done" value="파이썬 실행">파이썬 스크립트 실행</label>
+      <label><input type="checkbox" name="done" value="API 키 발급·연결">API 키 발급해서 연결</label>
+      <label><input type="checkbox" name="done" value="깃허브">깃허브에 올리기·받기</label>
+      <label><input type="checkbox" name="done" value="웹사이트 배포">만든 웹페이지를 인터넷에 배포</label>
+      <label><input type="checkbox" name="done" value="엑셀 자동화">엑셀 자동화 (매크로·파이썬)</label>
+      <label><input type="checkbox" name="done" value="웹 자동화·크롤링">웹 자동화·크롤링</label>
+      <label><input type="checkbox" name="done" value="예약 실행">정해진 시간 자동 실행 (작업 스케줄러·크론)</label>
+      <label><input type="checkbox" name="done" value="메신저 봇">텔레그램·카톡·슬랙 봇 연결</label>
+      <label><input type="checkbox" name="done" value="MCP 연결">MCP·커넥터 연결</label>
+      <label><input type="checkbox" name="done" value="AI 이미지 생성">AI로 이미지 생성</label>
+      <label><input type="checkbox" name="done" value="AI 영상 생성">AI로 영상 생성</label>
+      <label><input type="checkbox" name="done" value="영상 편집">영상 편집 (캡컷·프리미어 등)</label>
+      <label><input type="checkbox" name="done" value="없음">없음</label>
+    </div>
+  </div>
+
+  <div class="q"><div class="lab"><span class="qn">7</span>뜻을 남에게 설명할 수 있는 용어 <span class="hint">모두 골라 주세요</span></div>
+    <div class="opts">
+      <label><input type="checkbox" name="terms" value="프롬프트">프롬프트</label>
+      <label><input type="checkbox" name="terms" value="토큰">토큰</label>
+      <label><input type="checkbox" name="terms" value="컨텍스트 윈도우">컨텍스트 윈도우</label>
+      <label><input type="checkbox" name="terms" value="할루시네이션">할루시네이션</label>
+      <label><input type="checkbox" name="terms" value="API">API</label>
+      <label><input type="checkbox" name="terms" value="MCP">MCP</label>
+      <label><input type="checkbox" name="terms" value="AI 에이전트">AI 에이전트</label>
+      <label><input type="checkbox" name="terms" value="스킬">스킬 (에이전트)</label>
+      <label><input type="checkbox" name="terms" value="크론">크론</label>
+      <label><input type="checkbox" name="terms" value="환경변수(.env)">환경변수 (.env)</label>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>3. 짧은 OX</h2>
+  <p class="desc">맞으면 O, 틀리면 X. 모르면 '잘 모름'을 골라 주세요. 강의에서 다 다룹니다.</p>
+  <div class="q ox"><div class="lab"><span class="qn">8</span>같은 Claude 구독이라도 claude.ai 채팅과 Claude Code 사용량은 따로 계산된다.<span class="req">*</span></div>
+    <div class="opts" data-req="ox1"><label><input type="radio" name="ox1" value="O">O</label><label><input type="radio" name="ox1" value="X">X</label><label><input type="radio" name="ox1" value="?">잘 모름</label></div></div>
+  <div class="q ox"><div class="lab"><span class="qn">9</span>API 키·토큰이 보이는 화면을 캡처해 단톡방에 공유해도, 사용량이 조금 늘 뿐 큰 문제는 없다.<span class="req">*</span></div>
+    <div class="opts" data-req="ox2"><label><input type="radio" name="ox2" value="O">O</label><label><input type="radio" name="ox2" value="X">X</label><label><input type="radio" name="ox2" value="?">잘 모름</label></div></div>
+  <div class="q ox"><div class="lab"><span class="qn">10</span>대화가 아주 길어지면 AI가 앞부분 지시를 잊거나 덜 반영할 수 있다.<span class="req">*</span></div>
+    <div class="opts" data-req="ox3"><label><input type="radio" name="ox3" value="O">O</label><label><input type="radio" name="ox3" value="X">X</label><label><input type="radio" name="ox3" value="?">잘 모름</label></div></div>
+  <div class="q ox"><div class="lab"><span class="qn">11</span>힉스필드 같은 영상 AI를 연결하려면 Claude Max 요금제가 꼭 있어야 한다.<span class="req">*</span></div>
+    <div class="opts" data-req="ox4"><label><input type="radio" name="ox4" value="O">O</label><label><input type="radio" name="ox4" value="X">X</label><label><input type="radio" name="ox4" value="?">잘 모름</label></div></div>
+
+  <div class="q"><div class="lab"><span class="qn">12</span>AI가 만든 프로그램이 빨간 오류 메시지를 내고 멈췄습니다. 보통 어떻게 하시나요?<span class="req">*</span></div>
+    <div class="opts col" data-req="debug">
+      <label><input type="radio" name="debug" value="0">거기서 멈추거나 처음부터 다시 시킨다</label>
+      <label><input type="radio" name="debug" value="1">오류 문구를 검색해 본다</label>
+      <label><input type="radio" name="debug" value="2">오류 메시지를 그대로 AI에게 붙여넣고 고쳐 달라고 한다</label>
+      <label><input type="radio" name="debug" value="3">원인을 대충 짐작하고, 어디를 어떻게 고칠지 AI에게 구체적으로 지시한다</label>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>4. 강의 준비 확인</h2>
+  <p class="desc">강의 당일 설치 시간을 줄이기 위한 질문입니다.</p>
+  <div class="q"><div class="lab"><span class="qn">13</span>강의 때 쓸 노트북 환경<span class="req">*</span></div>
+    <div class="sublab">운영체제</div>
+    <div class="opts" data-req="os">
+      <label><input type="radio" name="os" value="Windows 11">Windows 11</label>
+      <label><input type="radio" name="os" value="Windows 10">Windows 10</label>
+      <label><input type="radio" name="os" value="Mac">Mac</label>
+      <label><input type="radio" name="os" value="모름">잘 모름</label>
+    </div>
+    <div class="sublab">메모리(RAM) <span style="font-weight:400">— 설정 → 시스템 → 정보에서 확인</span></div>
+    <div class="opts">
+      <label><input type="radio" name="ram" value="8GB 이하">8GB 이하</label>
+      <label><input type="radio" name="ram" value="16GB">16GB</label>
+      <label><input type="radio" name="ram" value="32GB 이상">32GB 이상</label>
+      <label><input type="radio" name="ram" value="모름">모름</label>
+    </div>
+    <div class="sublab">해당하는 것 모두</div>
+    <div class="opts">
+      <label><input type="checkbox" name="env" value="관리자 권한 있음">관리자 권한 있음 (프로그램 설치 가능)</label>
+      <label><input type="checkbox" name="env" value="회사 노트북">회사 노트북 (보안 프로그램 있음)</label>
+      <label><input type="checkbox" name="env" value="텔레그램 사용 중">텔레그램 사용 중</label>
+      <label><input type="checkbox" name="env" value="Claude Code 설치됨">이 노트북에 Claude Code 설치돼 있음</label>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>5. 식당 · 보험 업무</h2>
+  <p class="desc">실습 예제를 수강생 업무로 만들기 위한 질문입니다.</p>
+  <div class="q"><div class="lab"><span class="qn">14</span>지금 하고 있는 홍보·고객관리 <span class="hint">모두 골라 주세요</span></div>
+    <div class="sublab">🍲 식당</div>
+    <div class="opts">
+      <label><input type="checkbox" name="biz_now" value="식당:인스타 운영">인스타 계정 운영</label>
+      <label><input type="checkbox" name="biz_now" value="식당:릴스·숏츠">릴스·숏츠 업로드</label>
+      <label><input type="checkbox" name="biz_now" value="식당:네이버 플레이스">네이버 플레이스 관리</label>
+      <label><input type="checkbox" name="biz_now" value="식당:배달앱">배달앱 운영</label>
+      <label><input type="checkbox" name="biz_now" value="식당:리뷰 답글">리뷰 답글 직접 작성</label>
+      <label><input type="checkbox" name="biz_now" value="식당:블로그·체험단">블로그·체험단</label>
+      <label><input type="checkbox" name="biz_now" value="식당:유료 광고">유료 광고</label>
+    </div>
+    <div class="sublab">🛡 보험</div>
+    <div class="opts">
+      <label><input type="checkbox" name="biz_now" value="보험:SNS 콘텐츠">SNS 콘텐츠</label>
+      <label><input type="checkbox" name="biz_now" value="보험:블로그">블로그</label>
+      <label><input type="checkbox" name="biz_now" value="보험:고객 엑셀 관리">고객 엑셀 관리</label>
+      <label><input type="checkbox" name="biz_now" value="보험:회사 CRM·앱">보험사·GA CRM 앱</label>
+      <label><input type="checkbox" name="biz_now" value="보험:안부 문자·카톡">안부 문자·카톡</label>
+      <label><input type="checkbox" name="biz_now" value="보험:소개·DB 영업">소개·DB 영업</label>
+    </div>
+  </div>
+
+  <div class="q"><label><span class="qn">15</span>AI 비서에게 가장 먼저 맡기고 싶은 일 하나를 구체적으로<span class="req">*</span>
+    <span class="hint">예: "매일 아침 배민·네이버 새 리뷰를 모아서 답글 초안까지 받아 보고 싶다 (지금 하루 30분)"</span></label>
+    <textarea name="auto_top" data-reqtxt="1"></textarea></div>
+
+  <div class="q"><div class="lab"><span class="qn">16</span>이번 강의에서 꼭 가져가고 싶은 것<span class="req">*</span> <span class="hint">최대 2개</span></div>
+    <div class="opts" data-req="goal" data-max="2">
+      <label><input type="checkbox" name="goal" value="릴스·숏츠 자동 생성">릴스·숏츠 자동 생성</label>
+      <label><input type="checkbox" name="goal" value="리뷰 관리 자동화">리뷰 관리 자동화</label>
+      <label><input type="checkbox" name="goal" value="보험 고객관리 알림">보험 고객관리 알림</label>
+      <label><input type="checkbox" name="goal" value="비서 설치·세팅 완료">비서 설치·세팅 완료</label>
+      <label><input type="checkbox" name="goal" value="AI 도구 전체 흐름 이해">AI 도구 전체 흐름 이해</label>
+    </div>
+  </div>
+
+  <div class="q"><div class="lab"><span class="qn">17</span>AI 도구에 한 달 쓸 수 있는 예산 <span class="hint">요금제 추천에 참고합니다</span></div>
+    <div class="opts">
+      <label><input type="radio" name="budget" value="3만 원 이하">3만 원 이하</label>
+      <label><input type="radio" name="budget" value="3~10만 원">3~10만 원</label>
+      <label><input type="radio" name="budget" value="10~20만 원">10~20만 원</label>
+      <label><input type="radio" name="budget" value="20만 원 이상">20만 원 이상</label>
+    </div>
+  </div>
+
+  <div class="q"><label><span class="qn">18</span>강사에게 미리 묻고 싶은 것 · 걱정되는 점</label><textarea name="question"></textarea></div>
+</section>
+
+<div class="note">응답은 강의 준비에만 쓰이며 강사만 확인합니다. API 키·비밀번호·고객 정보는 적지 말아 주세요.</div>
+<button type="submit" class="submit">제출하기</button>
+</form>
+
+<div class="done" id="done"><h2>응답해 주셔서 감사합니다 🙌</h2><p>지금 실력과 업무에 맞춘 강의로 준비하겠습니다.<br>강의 전날까지 준비물 안내를 따로 보내드릴게요.</p></div>
+<footer>AI 개인비서 실전반 · 헤르메스 에이전트 × 릴스·숏츠 자동화</footer>
+</main>
+
+<script>
+// 응답 저장 서버 주소는 상위 폴더 endpoint.json에서 읽음(서버 주소가 바뀌어도 링크는 그대로)
+async function endpoint(){ const r = await fetch('../endpoint.json?_=' + Date.now(), {cache:'no-store'}); return (await r.json()).url; }
+const f = document.getElementById('f');
+const reqs = [...f.querySelectorAll('[data-req]')].map(e => e.dataset.req);
+const reqTxt = [...f.querySelectorAll('[data-reqtxt]')];
+function filled(n){ return f.querySelectorAll(`[name="${n}"]:checked`).length > 0 }
+function progress(){
+  const tot = reqs.length + reqTxt.length;
+  const ok = reqs.filter(filled).length + reqTxt.filter(t => t.value.trim()).length;
+  const p = Math.round(ok / tot * 100);
+  document.getElementById('bar').style.width = p + '%';
+  document.getElementById('ptxt').textContent = p + '% 작성';
+}
+f.addEventListener('input', progress); f.addEventListener('change', e => {
+  const g = e.target.closest('[data-max]');
+  if (g && e.target.checked) { const c = g.querySelectorAll('input:checked'); if (c.length > +g.dataset.max) { e.target.checked = false; alert(`최대 ${g.dataset.max}개까지 고를 수 있어요.`); } }
+  // '없음'과 다른 항목은 함께 고를 수 없음
+  if (e.target.name === 'done' && e.target.checked) {
+    const box = e.target.closest('.opts');
+    if (e.target.value === '없음') box.querySelectorAll('input').forEach(i => { if (i !== e.target) i.checked = false; });
+    else box.querySelector('input[value="없음"]').checked = false;
+  }
+  progress();
+});
+f.addEventListener('submit', async e => {
+  e.preventDefault();
+  const miss = reqs.filter(n => !filled(n)).length + reqTxt.filter(t => !t.value.trim()).length;
+  if (miss) { alert(`필수 문항 ${miss}개가 비어 있어요. (* 표시)`); return; }
+  const data = {}; new FormData(f).forEach((v, k) => { data[k] = data[k] ? data[k] + ', ' + v : v; });
+  const btn = f.querySelector('.submit'); btn.disabled = true; btn.textContent = '제출 중...';
+  try {
+    const url = await endpoint();
+    const r = await fetch(url.replace(/\/$/, '') + '/api/level/submit', { method: 'POST', headers: { 'content-type': 'text/plain' }, body: JSON.stringify(data) });
+    if (!r.ok) throw new Error(r.status);
+  } catch (err) {
+    btn.disabled = false; btn.textContent = '제출하기';
+    alert('제출 중 오류가 났어요. 잠시 후 다시 시도해 주세요.'); return;
+  }
+  f.style.display = 'none'; document.querySelector('.progress').style.display = 'none';
+  document.getElementById('done').style.display = 'block'; window.scrollTo(0, 0);
+});
+progress();
+</script>
+</body>
+</html>
